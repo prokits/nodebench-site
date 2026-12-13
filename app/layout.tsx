@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CSPostHogProvider } from "./providers";
 import { themeInitScript } from "@/lib/theme";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-});
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+// Figures and technical labels only.
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: "nodebench",
-  description: "Real Performance, Real Results",
+  description: "Independent hardware reviews, articles and 3D printing tools for makers.",
 };
 
 export default function RootLayout({
@@ -25,9 +23,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Without scripts nothing would ever reveal the sections that fade in. */}
+        <noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript>
       </head>
       <CSPostHogProvider>
-        <body className={`${poppins.variable} antialiased`}>{children}</body>
+        <body className={`${sans.variable} ${mono.variable} antialiased`}>{children}</body>
       </CSPostHogProvider>
     </html>
   );

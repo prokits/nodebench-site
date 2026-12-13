@@ -13,6 +13,8 @@ export const metadata = {
 }
 
 export const reviewInfo = {
+    verdict: 'An 8GB CUDA board for cameras, robots and small models. Buy the developer kit if you need that stack, and confirm the Indian price before you order.',
+    benchmark: { name: 'Llama 3.2 3B', value: 18.4, unit: 'tokens per second', note: 'On the GPU with llama.cpp, measured by PicoCluster' },
     productData: {
         launchDate: 'March 2023',
         launchPrice: '$499',
@@ -43,7 +45,7 @@ export const reviewInfo = {
         },
     ]}
     productData={reviewInfo.productData}
-    description='An 8GB CUDA board for cameras, robots and small models. Buy the developer kit if you need that stack, and confirm the Indian price before you order.'
+    description={reviewInfo.verdict}
 />
 
 NVIDIA announced the Jetson Orin Nano Developer Kit on [21 March 2023](https://forums.developer.nvidia.com/t/announcing-jetson-orin-nano-developer-kit/246900) at $499, with shipping planned for April. The board in that box is the board on sale now. In December 2024 NVIDIA kept the hardware, raised the clocks through a new power mode, renamed the kit Super, and cut the price to [$249](https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/). In July 2026 the list price went to [$399](https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/). The new figure appeared in NVIDIA's [developer FAQ](https://developer.nvidia.com/embedded/faq). There was no announcement.

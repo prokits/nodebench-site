@@ -11,10 +11,10 @@ export default function AboutPage() {
     return (
         <>
             <Image src="/images/about_us_hero.png" alt="About NodeBench" width={1980} height={120}
-                className="w-full h-48 object-cover mb-8" />
+                className="w-full h-48 object-cover" />
 
             <Main>
-                <h1 className="font-medium text-4xl tracking-tight mb-8">Benchmarks that <span className="tracking-tighter font-semibold">Matter</span></h1>
+                <h1 className="display text-[clamp(2rem,3.6vw,2.875rem)] tracking-[-0.04em] mt-10 mb-6 md:mt-14 md:mb-8">Benchmarks that matter</h1>
 
                 <Paragraph>
                     At NodeBench, we&apos;re more than just reviewers – <b>we&apos;re technology enthusiasts</b> dedicated to demystifying the world of Single Board Computers and IoT devices.

@@ -3,34 +3,25 @@
 import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DARK_QUERY, THEME_STORAGE_KEY } from "@/lib/theme";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { applyTheme, getSavedTheme, useTheme } from "@/hooks/use-theme";
 
 export default function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
 
-  // Until someone picks a theme, follow the OS. Also keep other tabs in step.
+  // Dark unless someone has chosen light. Also keep other tabs in step.
   useEffect(() => {
-    const media = window.matchMedia(DARK_QUERY);
-    const resolve = () => getSavedTheme() ?? (media.matches ? "dark" : "light");
+    const resolve = () => getSavedTheme() ?? "dark";
 
     // If a hydration error elsewhere makes React re-render from the root, it
     // rebuilds <html> without the class the init script added. Put it back.
     applyTheme(resolve());
 
-    const onSystemChange = () => {
-      if (!getSavedTheme()) applyTheme(resolve());
-    };
     const onStorage = (event: StorageEvent) => {
       if (event.key === THEME_STORAGE_KEY) applyTheme(resolve());
     };
-
-    media.addEventListener("change", onSystemChange);
     window.addEventListener("storage", onStorage);
-    return () => {
-      media.removeEventListener("change", onSystemChange);
-      window.removeEventListener("storage", onStorage);
-    };
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const isDark = theme === "dark";
@@ -43,9 +34,8 @@ export default function ThemeToggle({ className }: { className?: string }) {
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "grid place-items-center size-8 -my-1",
-        "hover:text-orange-50 transition-colors duration-300",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
+        "grid place-items-center size-8 -my-1 rounded-lg",
+        "text-foreground/70 hover:text-foreground hover:bg-foreground/10 transition-colors",
         className
       )}
     >

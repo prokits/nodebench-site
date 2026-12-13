@@ -1,13 +1,12 @@
 import fs from "fs";
 import { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { Main, Title } from "@/components/ui/static-pages";
-import BlogCard from "./_components/BlogCard";
+import ArticleCard from "../_components/ArticleCard";
+import Spotlight from "../_components/Spotlight";
+import styles from "../_components/home.module.css";
 
 export const metadata: Metadata = {
-  title: "Articles - nodebench",
-  description: "The latest articles about tech, hardware, and software. We have the latest news, reviews, and guides.",
+  title: "Articles",
+  description: "Hardware buying guides, software releases and industry news from nodebench.",
 };
 
 
@@ -51,62 +50,20 @@ function getArticlesMetadata() {
 
 const articles = getArticlesMetadata();
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function ArticleCard({
-  title,
-  image,
-  url,
-}: {
-  title: string;
-  image: string;
-  url: string;
-}) {
-  return (
-    <Link href={url} className="bg-surface group">
-      <Image src={image} height={200} width={400} alt={title} />
-      <hr className="border-brand_orange/60 border-b-4"/>
-      <div className="px-4 pt-3 pb-4">
-        <h3 className="font-semibold leading-5 text-lg group-hover:text-brand_orange">{title}</h3>
-        {/* <p className="text-sm mb-2">
-          By {author.name} • {format(new Date(date), 'dd MMMM yyyy')}
-        </p>
-        <p className="leading-5">{description}</p> */}
-      </div>
-    </Link>
-  );
-}
-
-
-
 export default function ArticlePage() {
-  const blogs = articles.filter((article) => article.type === "blog");
-  // const techArticles = articles.filter((article) => article.type === "article");
-  
   return (
-    <Main>
-        <Title title="Tech Articles" />
-
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {techArticles.map((article) => (
-                <ArticleCard key={article.url} 
-                    title={article.title}
-                    image={article.thumbnail}
-                    url={article.url}
-                 />
-            ))}
-        </div> */}
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {blogs.map((article) => (
-                <BlogCard key={article.url} 
-                    title={article.title}
-                    image={article.thumbnail}
-                    description={article.description}
-                    date={article.date}
-                    url={article.url}
-                 />
-            ))}
+    <main className="py-10 md:py-16">
+      <div className={styles.head}>
+        <div>
+          <h1>Articles</h1>
+          <p>News and buying guides, newest first.</p>
         </div>
-        </Main>
+      </div>
+      <Spotlight className={`${styles.articles} ${styles.spot}`}>
+        {articles.filter(article => article.type === "blog").map(article => (
+          <ArticleCard key={article.url} article={article} heading="h2" />
+        ))}
+      </Spotlight>
+    </main>
   );
 }

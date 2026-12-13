@@ -1,5 +1,6 @@
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
+import styles from "./review.module.css";
 
 type AtAGlanceData = {
     launchDate: string;
@@ -8,8 +9,9 @@ type AtAGlanceData = {
     processor?: string;
     gpu?: string;
     ram?: string;
-    support?: "life" | "eol";
-    popularityScore?: number;
+    power?: string;
+    idlePower?: string;
+    inProduction?: string;
 }
 
 type ImageData = {
@@ -18,42 +20,21 @@ type ImageData = {
     alt: string;
 }
 
+// The facts every review states, in the order the page lists them.
+const specs: { label: string; value: (data: AtAGlanceData) => string | undefined }[] = [
+    { label: "Price in India", value: data => data.priceInIndia },
+    { label: "Launched", value: data => `${data.launchDate} at ${data.launchPrice}` },
+    { label: "Processor", value: data => data.processor },
+    { label: "Graphics", value: data => data.gpu },
+    { label: "Memory", value: data => data.ram },
+    { label: "Power", value: data => data.power ?? (data.idlePower && `${data.idlePower} at idle`) },
+    { label: "In production", value: data => data.inProduction },
+];
+
 type GlanceProps = {
     productData: AtAGlanceData,
     description: string,
     images: ImageData[],
-    style?: React.CSSProperties
-    className?: string
-}
-
-function getTileHeading(key: string) {
-    const noMatch = (key: string) => {
-        const words = key.split(/(?=[A-Z])/).map(word =>
-            word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-        );
-        return words.join(" ");
-    }
-
-    switch (key) {
-        case "launchDate":
-            return "Launch Date";
-        case "launchPrice":
-            return "Launch Price";
-        case "priceInIndia":
-            return "Price in India";
-        case "processor":
-            return "Processor";
-        case "gpu":
-            return "GPU";
-        case "ram":
-            return "RAM";
-        case "support":
-            return "Support";
-        case "popularityScore":
-            return "Popularity Score";
-        default:
-            return noMatch(key);
-    }
 }
 
 export default function Glance({
@@ -62,49 +43,38 @@ export default function Glance({
     images,
 }: GlanceProps
 ) {
-    const entries = Object.entries(productData);
-    // With an odd count, fill the last row so the gap takes the checkerboard
-    // colour instead of showing the panel behind it.
-    const tiles = entries.length % 2 ? [...entries, null] : entries;
+    const [price, ...rest] = specs
+        .map(spec => ({ label: spec.label, value: spec.value(productData) }))
+        .filter(spec => spec.value);
+    // "₹11,360 (4GB)" reads as a figure and the thing it is the price of.
+    const [, amount, qualifier] = price.value!.match(/^(.*?)(?:\s*\((.*)\))?$/)!;
 
     return (
-        <div className="grid md:grid-cols-2 gap-4 max-w-6xl mx-auto mb-8">
-            <div className="relative aspect-video w-full">
+        <div className={styles.glance}>
+            <div className={styles.photo}>
                 <Image
                     src={images[0].src}
                     alt={images[0].alt}
-                    className="w-full h-full object-cover"
+                    sizes="(max-width: 860px) 100vw, 640px"
+                    priority
                 />
             </div>
 
-            <div className="bg-brand_orange-light/30 h-fit">
-                <div className="bg-brand_orange text-white font-semibold py-2 px-4">
-                    At a Glance
-                </div>
-                <div>
-                    <p className="p-4 text-sm md:text-base">
-                        {description}
-                    </p>
-                </div>
-                <div className="grid grid-cols-2">
-                    {tiles.map((tile, index) => {
-                        // Checkerboard across the 2-column grid, so no tile shares
-                        // a colour with its neighbour across or below it.
-                        const row = Math.floor(index / 2);
-                        const col = index % 2;
-                        const tone = (row + col) % 2 === 0 ? "bg-surface-subtle" : "bg-brand_orange-light/40";
-
-                        if (!tile) return <div key="filler" aria-hidden className={tone} />;
-
-                        const [key, value] = tile;
-                        return (
-                            <div className={`text-xs md:text-sm py-2 px-4 text-center ${tone}`} key={key}>
-                                <span className="block font-bold mb-1">{getTileHeading(key)}</span>
-                                <span>{value}</span>
-                            </div>
-                        );
-                    })}
-                </div>
+            <div className={styles.answer}>
+                <span>Our verdict</span>
+                <p className={styles.verdict}>{description}</p>
+                <dl className={styles.facts}>
+                    <div className={styles.price}>
+                        <dt>{price.label}</dt>
+                        <dd><b>{amount}</b>{qualifier}</dd>
+                    </div>
+                    {rest.map(spec => (
+                        <div key={spec.label}>
+                            <dt>{spec.label}</dt>
+                            <dd>{spec.value}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </div>
     )

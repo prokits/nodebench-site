@@ -1,0 +1,125 @@
+/* Shared by the review and article page headers. */
+.title {
+  max-width: 20ch;
+  font-size: clamp(2.125rem, 4.8vw, 3.75rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.byline {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: hsl(var(--foreground) / 0.6);
+}
+
+/* The photo beside the short answer and the facts the review rests on. */
+.glance {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 3.5rem;
+}
+
+.photo {
+  position: relative;
+  min-height: 21rem;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0d0d0d;
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.09);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.answer {
+  padding: 26px 28px 12px;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.09);
+}
+
+.answer > span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--link);
+}
+
+.verdict {
+  margin-top: 8px;
+  padding-bottom: 1.4rem;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.75rem;
+}
+
+.facts > div {
+  padding: 0.8rem 0 0.85rem;
+  border-top: 1px solid hsl(var(--foreground) / 0.09);
+}
+
+.facts dt {
+  font-size: 0.75rem;
+  color: hsl(var(--foreground) / 0.52);
+}
+
+.facts dd {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.facts .price {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.facts .price dd {
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  color: hsl(var(--foreground) / 0.55);
+}
+
+.facts .price b {
+  margin-right: 0.5rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: hsl(var(--foreground));
+}
+
+@media (max-width: 860px) {
+  .glance {
+    grid-template-columns: 1fr;
+    margin-bottom: 2.5rem;
+  }
+
+  .photo {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .answer {
+    padding: 22px 20px 8px;
+  }
+}

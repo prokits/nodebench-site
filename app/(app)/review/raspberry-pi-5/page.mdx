@@ -17,6 +17,8 @@ export const metadata = {
 }
 
 export const reviewInfo = {
+    verdict: 'The best-supported single board computer you can buy, now at memory-shortage prices. Get the 4GB model with the Active Cooler, and skip the 16GB.',
+    benchmark: { name: 'Llama 3.2 3B', value: 4.78, unit: 'tokens per second', note: 'On the CPU, measured by CNX Software' },
     productData: {
         launchDate: 'October 2023',
         launchPrice: '$60 (4GB)',
@@ -46,7 +48,7 @@ export const reviewInfo = {
         },
     ]}
     productData={reviewInfo.productData}
-    description='The best-supported single board computer you can buy, now at memory-shortage prices. Get the 4GB model with the Active Cooler, and skip the 16GB.'
+    description={reviewInfo.verdict}
 />
 
 The Raspberry Pi 5 went on sale in October 2023 at $60 for the 4GB model and $80 for the 8GB. Three years later it is still Raspberry Pi's flagship, and it will stay that way for a while. In a Reddit AMA in May 2026, the company said not to expect a [Pi 6 before early 2028](https://www.jeffgeerling.com/blog/2026/news-about-raspberry-pi-6-and-microcontroller-development/).
