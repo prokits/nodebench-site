@@ -33,7 +33,7 @@ export default async function sitemap() {
         lastModified: new Date().toISOString(),
     }));
 
-  const routes = ['', '/about', '/contact', '/ethics-statement',].map((route) => ({
+  const routes = ['', '/about', '/contact', '/ethics-statement', '/3d-printing'].map((route) => ({
     url: `https://nodebench.com${route}`,
     lastModified: new Date().toISOString(),
   }));

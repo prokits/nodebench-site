@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg" x2="0.8" y2="1">
+      <stop stop-color="#ff9870"/><stop offset="1" stop-color="#e03a28"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.4" y2="1">
+      <stop stop-color="#393732"/><stop offset="1" stop-color="#151414"/>
+    </linearGradient>
+    <filter id="s" x="-40%" width="180%" y="-50%" height="220%">
+      <feDropShadow dx="4" dy="22" stdDeviation="16" flood-color="#662214" flood-opacity=".7"/>
+    </filter>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <g transform="translate(300,176) rotate(-9)" filter="url(#s)">
+    <rect x="-193" y="-115" width="386" height="240" rx="24" fill="#100c0b"/>
+    <rect x="-193" y="-120" width="386" height="238" rx="24" fill="url(#glass)" stroke="#625a55" stroke-width="2"/>
+    <rect x="-171" y="-98" width="342" height="196" rx="10" fill="#0c0b0b"/>
+    <g stroke-linecap="round" stroke-width="13" fill="none">
+      <circle cx="-80" r="61" stroke="#302c2a"/>
+      <circle cx="-80" r="61" stroke="#ff6445" stroke-dasharray="260 384" transform="rotate(-90 -80 0)"/>
+      <path d="M-89 -14V14M-71 -14V14" stroke="white" stroke-width="9"/>
+    </g>
+    <g fill="#282522">
+      <rect x="9" y="-69" width="130" height="60" rx="13"/>
+      <rect x="9" y="9" width="130" height="60" rx="13"/>
+    </g>
+    <g stroke="#ff795f" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M32 -53h21v13l-7 7v5h-7v-5l-7-7zM31 -23h23"/>
+      <path d="M32 49h22M34 40q-3-3 0-7t0-7M43 40q-3-3 0-7t0-7M52 40q-3-3 0-7t0-7"/>
+    </g>
+    <g font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="white">
+      <text x="72" y="-31">210°</text><text x="72" y="47">60°</text>
+    </g>
+  </g>
+</svg>

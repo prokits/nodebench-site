@@ -1,0 +1,56 @@
+/* The headline is set like an FDM print: each line is 28 layers tall, every layer
+   is shaded like an extruded bead, and on load it prints from the bottom up. */
+.headline {
+  --layer: 0.04em;
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(1.75rem, calc((100vw - 3rem) / 10.6), 7.25rem);
+  line-height: calc(var(--layer) * 28);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: hsl(var(--brand-orange));
+  background-image: repeating-linear-gradient(
+    to bottom,
+    hsl(6 68% 42%) 0,
+    hsl(var(--brand-orange)) calc(var(--layer) * 0.3),
+    hsl(10 100% 72%) calc(var(--layer) * 0.5),
+    hsl(var(--brand-orange)) calc(var(--layer) * 0.72),
+    hsl(6 68% 42%) var(--layer)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Two lines of 28 layers: one step per layer. */
+  animation: print 1.6s steps(56, end) 0.2s backwards;
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline {
+    animation: none;
+  }
+}
+
+.display {
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@media (forced-colors: active) {
+  .headline {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
