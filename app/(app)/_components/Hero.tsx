@@ -1,47 +1,33 @@
-"use client"
-import { motion } from "motion/react"
-import SearchBar from "@/app/_components/SearchBar";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import SearchTrigger from "./SearchTrigger";
+import styles from "./hero.module.css";
 
-export default function Hero() {
-    return (
-        <section className="relative h-screen w-full">
-            <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="absolute top-0 left-0 w-full h-full object-cover"
-            >
-                <source src="/edit.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
-            
-            <div className="absolute inset-0 bottom-20 bg-gradient-to-b from-black/30 to-black/70">
-                <div className="section-container px-6 h-full flex flex-col justify-center items-center">
-                    <div className="md:max-w-6xl text-center space-y-12">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ 
-                                duration: 0.8,
-                                ease: "easeOut"
-                            }}
-                            className="tracking-tight text-4xl md:text-5xl lg:text-8xl font-black text-white drop-shadow-lg"
-                        >
-                            Real Performance <br />
-                            <span className="text-red-500">Real Results</span>
-                        </motion.h1>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3, duration: 0.8 }}
-                            className="w-full max-w-2xl mx-auto"
-                        >
-                            <SearchBar />
-                        </motion.div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
+export default function Hero({ latest }: { latest: { title: string; url: string } }) {
+  return (
+    <section className={`ink ${styles.hero}`}>
+      <div className={styles.backdrop} aria-hidden>
+        <video autoPlay muted loop playsInline preload="metadata" poster="/images/home/hero-poster.webp">
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div className={`site-width ${styles.content}`}>
+        <Link href={"/" + latest.url} className={styles.pill}>
+          <span>Latest review</span>
+          {latest.title.replace(/ Review$/, "")}
+          <ArrowRight size={14} aria-hidden />
+        </Link>
+        <h1>Real performance.<br />Real results.</h1>
+        <p>
+          Single-board computers reviewed with benchmarks, power figures and prices in India.
+          Plus the 3D printing tools we build.
+        </p>
+        <div className={styles.actions}>
+          <Link href="/review" className="button">Read the reviews</Link>
+          <SearchTrigger />
+        </div>
+      </div>
+    </section>
+  );
 }

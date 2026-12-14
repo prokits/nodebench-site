@@ -1,0 +1,198 @@
+/* Always dark. The film runs behind the glass nav, so the hero starts under it. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(86svh, 800px);
+  margin-top: -64px;
+  padding: calc(64px + clamp(56px, 7vw, 96px)) 0 clamp(64px, 8vw, 112px);
+  overflow: hidden;
+  background: hsl(var(--background));
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/home/hero-poster.webp") center / cover;
+}
+
+.backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darkens the film where the words sit and melts its lower edge into the page. */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 46%, hsl(var(--background) / 0.82), hsl(var(--background) / 0.3) 100%),
+    linear-gradient(to bottom, hsl(var(--background) / 0.7), hsl(var(--background) / 0.15) 26%, hsl(var(--background) / 0.35) 62%, hsl(var(--background)) 97%);
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: hsl(var(--foreground) / 0.86);
+  background: hsl(var(--background) / 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.14);
+  transition: color 0.15s, box-shadow 0.15s;
+}
+
+.pill span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: white;
+  background: hsl(var(--brand-orange));
+}
+
+.pill svg {
+  opacity: 0.6;
+  transition: transform 0.2s;
+}
+
+.pill:hover {
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.3);
+}
+
+.pill:hover svg {
+  transform: translateX(2px);
+}
+
+.hero h1 {
+  margin-top: 28px;
+  font-size: clamp(2.75rem, 7.6vw, 6.25rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: transparent;
+  background: linear-gradient(180deg, #fff 35%, rgb(255 255 255 / 0.74));
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* Room for descenders, which background-clip would otherwise cut. */
+  padding-bottom: 0.08em;
+}
+
+.content > p {
+  max-width: 35rem;
+  margin-top: 22px;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: hsl(var(--foreground) / 0.72);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px 0 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: hsl(var(--foreground) / 0.62);
+  background: hsl(var(--background) / 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.16);
+  transition: color 0.15s, box-shadow 0.15s;
+}
+
+.search:hover {
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.32);
+}
+
+.search kbd {
+  margin-left: 18px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: hsl(var(--foreground) / 0.7);
+  background: hsl(var(--foreground) / 0.1);
+}
+
+/* One entrance: the words come into focus from the top down. */
+@media (prefers-reduced-motion: no-preference) {
+  .content > * {
+    animation: arrive 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .content > :nth-child(2) { animation-delay: 0.08s; }
+  .content > :nth-child(3) { animation-delay: 0.16s; }
+  .content > :nth-child(4) { animation-delay: 0.24s; }
+
+  .backdrop video {
+    animation: fade 1.6s ease-out backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(8px);
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop video {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    margin-top: -60px;
+    min-height: min(80svh, 720px);
+    padding-top: calc(60px + 56px);
+  }
+}
+
+@media (max-width: 520px) {
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .search {
+    justify-content: flex-start;
+  }
+
+  .search kbd {
+    display: none;
+  }
+}

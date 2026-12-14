@@ -1,61 +1,79 @@
-/**
- * nodebench Search
- * v0.1.1 - Using data from public route, data generated at build time.
- */
+"use client";
 
-"use client"
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import Link from "next/link";
+import { makerTools, printService } from "@/config/tools";
+import reviews from "@/public/data/reviews.json";
+import articles from "@/public/data/articles.json";
+import styles from "./nav.module.css";
 
-import { useState } from "react"
-import { Input } from "@/components/ui/input"
-import { Search } from "lucide-react"
-import Link from "next/link"
-import reviews from "@/public/data/reviews.json"
-import articles from "@/public/data/articles.json"
-import type { ReviewMetadata, ArticleMetadata } from "@/lib/types"
+const index = [
+  ...reviews, ...makerTools, printService,
+  ...articles.filter(article => article.type === "blog"),
+  { title: "nodebench Mark", url: "/nodebench_mark", description: "A CLI benchmarking project for single-board computers." },
+].map(({ title, url, description }) => ({
+  title, description, keywords: url.startsWith("https:") ? "3D printing tools" : "",
+  href: url.startsWith("http") || url.startsWith("/") ? url : "/" + url,
+}));
 
-
-function searchFromMetadata(searchString: string, reviews: ReviewMetadata[], articles: ArticleMetadata[]) {
-    const searchResults = [...reviews, ...articles].filter((item) => {
-        return item.title.toLowerCase().includes(searchString.toLowerCase())
-    })
-
-    return searchResults
-
-}
+export const SEARCH_EVENT = "nodebench:search";
 
 export default function SearchBar() {
-    const [searchString, setSearchString] = useState<string>("")
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [query, setQuery] = useState("");
+  const results = index.filter(({ title, description, keywords }) =>
+    [title, description, keywords].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  );
 
-    return (
-        <div className="flex flex-col items-center w-full">
-            <div className="relative w-full max-w-2xl">
-                <div className="flex items-center bg-card rounded-full shadow-xl hover:shadow-2xl transition-shadow dark:ring-1 dark:ring-border">
-                    <Search className="absolute left-6 w-5 h-5 text-gray-400" />
-                    <Input 
-                        type="text" 
-                        placeholder="Search benchmarks, reviews, and articles..." 
-                        className="w-full pl-16 pr-4 py-4 text-lg border-none rounded-l-full focus:ring-0 focus:outline-none focus-visible:ring-0" 
-                        value={searchString} 
-                        onChange={(e) => setSearchString(e.target.value)} 
-                    />
-                    <button className="px-8 py-4 bg-brand_orange hover:bg-opacity-90 transition-colors rounded-r-full">
-                        <span className="text-white font-medium">Search</span>
-                    </button>
-                </div>
-                
-                {searchString.length > 0 && (
-                    <div className="absolute z-10 w-full mt-2 bg-card rounded-2xl shadow-2xl border border-gray-100 dark:border-border">
-                        {searchFromMetadata(searchString, reviews, articles).map((result) => (
-                            <Link href={result.url} key={result.url}>
-                                <div className="p-4 hover:bg-gray-50 dark:hover:bg-surface text-left transition-colors first:rounded-t-2xl last:rounded-b-2xl">
-                                    <h3 className="text-base font-medium text-gray-900 dark:text-foreground">{result.title}</h3>
-                                    <p className="mt-1 text-sm text-gray-500 dark:text-muted-foreground">{result.description}</p>
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
-                )}
-            </div>
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.current?.open) dialog.current.close();
+        else dialog.current?.showModal();
+      }
+    }
+    // Other search fields on the page (the homepage hero has one) open this dialog.
+    const open = () => dialog.current?.showModal();
+    document.addEventListener("keydown", shortcut);
+    window.addEventListener(SEARCH_EVENT, open);
+    return () => {
+      document.removeEventListener("keydown", shortcut);
+      window.removeEventListener(SEARCH_EVENT, open);
+    };
+  }, []);
+
+  return (
+    <>
+      <button className={styles.search} onClick={() => dialog.current?.showModal()} aria-label="Search" aria-keyshortcuts="Control+k Meta+k">
+        <Search size={17} /><span>Search</span><kbd>⌘ K</kbd>
+      </button>
+      <dialog ref={dialog} aria-label="Search nodebench"
+        className="w-[92%] max-w-xl rounded-2xl bg-popover text-foreground shadow-[0_0_0_1px_hsl(var(--foreground)/0.1),0_40px_80px_-20px_rgb(0_0_0/0.8)] backdrop:bg-black/60 backdrop:backdrop-blur-sm mt-[12dvh]"
+        onClose={() => setQuery("")}
+        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+        <form className="flex items-center gap-3 px-4 py-3.5 border-b border-foreground/10" onSubmit={event => {
+          event.preventDefault();
+          dialog.current?.querySelector("a")?.click();
+        }}>
+          <Search size={18} className="opacity-60" />
+          <input autoFocus value={query} onChange={event => setQuery(event.target.value)}
+            aria-label="Search reviews, articles and tools" placeholder="Search reviews, articles and tools"
+            className="flex-1 min-w-0 bg-transparent outline-none placeholder:text-foreground/40" />
+          <button type="button" aria-label="Close search" className="grid place-items-center size-7 rounded-md text-foreground/60 hover:text-foreground hover:bg-foreground/10" onClick={() => dialog.current?.close()}><X size={17} /></button>
+        </form>
+        <div className="p-2 max-h-[55dvh] overflow-auto">
+          {results.map(item => (
+            <Link key={item.href} href={item.href} onClick={() => dialog.current?.close()}
+              className="block rounded-lg p-3 hover:bg-foreground/[0.07] focus-visible:bg-foreground/[0.07] focus-visible:outline-none">
+              <span className="flex gap-2 items-center font-medium">{item.title} {item.href.startsWith("http") && <ArrowUpRight size={16} />}</span>
+              <span className="mt-1 text-sm opacity-60 line-clamp-2">{item.description}</span>
+            </Link>
+          ))}
+          {!results.length && <p className="p-5 text-center" role="status">No matches. Try “Raspberry Pi” or “3D printing”.</p>}
         </div>
-    )
+      </dialog>
+    </>
+  );
 }

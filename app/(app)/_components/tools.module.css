@@ -1,0 +1,319 @@
+.grid,
+.job {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.job {
+  grid-column: 1 / -1;
+}
+
+.tool {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.about {
+  padding: 24px 28px 26px;
+}
+
+.about h3 {
+  margin-top: 8px;
+  font-size: clamp(1.25rem, 1.8vw, 1.4375rem);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.about > p:not(:first-child) {
+  max-width: 30rem;
+  margin: 8px 0 18px;
+  line-height: 1.55;
+  color: hsl(var(--foreground) / 0.62);
+  text-wrap: pretty;
+}
+
+/* ---------- Zplane: a browser window with the layer preview in it ---------- */
+
+.window {
+  margin: 14px 14px 0;
+  overflow: hidden;
+  border-radius: 12px;
+  color: #f1ece8;
+  background: #0b0908;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 20px 50px -20px rgb(0 0 0 / 0.8);
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.chrome span {
+  margin: 0 auto;
+  padding: 2px 34px;
+  border-radius: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0.06);
+  /* Balances the dots so the address sits in the middle. */
+  transform: translateX(-21px);
+}
+
+.stage {
+  position: relative;
+  height: clamp(260px, 27vw, 360px);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 62%, rgb(243 85 65 / 0.16), transparent 70%),
+    #0b0908;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.readout {
+  position: absolute;
+  inset: auto 14px 12px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.6);
+}
+
+/* ---------- Layer1: the touchscreen on a coral glow ---------- */
+
+.bench {
+  display: grid;
+  place-items: center;
+  margin: 14px 14px 0;
+  padding: 28px 22px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 110%, #ff8b74, transparent 70%),
+    linear-gradient(160deg, #f35541, #c2351f);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.device {
+  container-type: inline-size;
+  width: min(100%, 300px);
+  padding: 9px;
+  border-radius: 20px;
+  background: #0a0807;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 50px -18px rgb(60 10 0 / 0.75);
+}
+
+.screen {
+  display: grid;
+  gap: 3.2cqw;
+  padding: 5.5cqw;
+  border-radius: 12px;
+  font-size: 4.2cqw;
+  color: #f1ece8;
+  background: #171311;
+}
+
+.screen p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.status span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4cqw;
+  font-weight: 550;
+}
+
+.status span:first-child::before {
+  content: "";
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border-radius: 50%;
+  background: #f35541;
+  box-shadow: 0 0 0 1cqw rgb(243 85 65 / 0.22);
+}
+
+.screen[data-done="true"] .status span:first-child::before {
+  background: #6fcf8e;
+  box-shadow: 0 0 0 1cqw rgb(111 207 142 / 0.22);
+}
+
+.status span:last-child,
+.detail,
+.file {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 3.5cqw;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.percent {
+  justify-content: flex-start !important;
+  margin-top: 1cqw;
+  font-size: 19cqw;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.percent small {
+  margin-left: 0.06em;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.6);
+}
+
+.progress {
+  height: 2cqw;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f35541;
+}
+
+.keys {
+  gap: 2.6cqw;
+  margin-top: 1cqw;
+}
+
+.keys span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  height: 12.5cqw;
+  border-radius: 3cqw;
+  font-weight: 550;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.keys svg {
+  width: 4.4cqw;
+  height: 4.4cqw;
+}
+
+/* ---------- Print service ---------- */
+
+.photo {
+  position: relative;
+  height: clamp(220px, 21vw, 280px);
+  margin: 14px 14px 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.quote {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.74);
+  background: rgb(12 10 9 / 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+.quote b {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: white;
+}
+
+/* ---------- nodebench Mark ---------- */
+
+.dial {
+  display: grid;
+  place-items: end center;
+  height: clamp(220px, 21vw, 280px);
+  margin: 14px 14px 0;
+  padding: 0 24px 30px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 100%, hsl(var(--brand-orange) / 0.2), transparent 70%),
+    hsl(var(--foreground) / 0.03);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.07);
+}
+
+.dial svg {
+  width: min(100%, 340px);
+  overflow: visible;
+  filter: drop-shadow(0 0 22px hsl(var(--brand-orange) / 0.35));
+}
+
+.sweep {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 28;
+}
+
+.needle {
+  transform-origin: 160px 170px;
+  transform: rotate(39.6deg);
+}
+
+/* The needle swings up once the card is on screen, then settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+  }
+
+  .needle {
+    transform: rotate(-90deg);
+    transition: transform 1.6s cubic-bezier(0.3, 1.3, 0.4, 1) 0.3s;
+  }
+
+  :global(.reveal[data-shown]) .sweep {
+    stroke-dashoffset: 28;
+  }
+
+  :global(.reveal[data-shown]) .needle {
+    transform: rotate(39.6deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .stage {
+    height: clamp(240px, 52vw, 380px);
+  }
+}

@@ -10,6 +10,13 @@
         "url": "https://tushgaurav.in"
       }
     ],
+    "verdict": "An 8GB CUDA board for cameras, robots and small models. Buy the developer kit if you need that stack, and confirm the Indian price before you order.",
+    "benchmark": {
+      "name": "Llama 3.2 3B",
+      "value": 18.4,
+      "unit": "tokens per second",
+      "note": "On the GPU with llama.cpp, measured by PicoCluster"
+    },
     "productData": {
       "launchDate": "March 2023",
       "launchPrice": "$499",
@@ -33,6 +40,13 @@
         "url": "https://tushgaurav.in"
       }
     ],
+    "verdict": "The best-supported single board computer you can buy, now at memory-shortage prices. Get the 4GB model with the Active Cooler, and skip the 16GB.",
+    "benchmark": {
+      "name": "Llama 3.2 3B",
+      "value": 4.78,
+      "unit": "tokens per second",
+      "note": "On the CPU, measured by CNX Software"
+    },
     "productData": {
       "launchDate": "October 2023",
       "launchPrice": "$60 (4GB)",

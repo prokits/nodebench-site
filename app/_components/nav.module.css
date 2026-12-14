@@ -1,0 +1,130 @@
+/* Dark glass in both themes: the page shows through, blurred. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: hsl(var(--background) / 0.68);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 -1px 0 hsl(var(--foreground) / 0.08);
+}
+
+.row, .links, .actions, .tools button, .search, .dropdown strong {
+  display: flex;
+  align-items: center;
+}
+
+.row { height: 64px; }
+.navigation { margin-left: clamp(28px, 4vw, 56px); }
+.links { gap: 4px; font-size: 14px; font-weight: 500; }
+
+.links > a, .tools button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  color: hsl(var(--foreground) / 0.66);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.links > a:hover, .tools button:hover, .tools button[aria-expanded="true"] {
+  color: hsl(var(--foreground));
+  background: hsl(var(--foreground) / 0.07);
+}
+
+.links > a[aria-current] { color: hsl(var(--foreground)); }
+
+.tools { position: relative; }
+.tools button { gap: 4px; }
+.tools button svg { opacity: 0.7; transition: transform 0.2s; }
+.tools button[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.dropdown {
+  display: none;
+  position: absolute;
+  left: -8px;
+  top: calc(100% + 10px);
+  width: 304px;
+  padding: 6px;
+  border-radius: 14px;
+  background: hsl(var(--popover));
+  box-shadow:
+    0 0 0 1px hsl(var(--foreground) / 0.1),
+    0 24px 60px -12px rgb(0 0 0 / 0.7);
+}
+
+.dropdown[data-open="true"] {
+  display: grid;
+  animation: drop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+
+.dropdown a { padding: 10px 12px; border-radius: 9px; }
+.dropdown a:hover { background: hsl(var(--foreground) / 0.07); }
+.dropdown strong { justify-content: space-between; font-weight: 550; }
+.dropdown strong svg { opacity: 0.5; }
+.dropdown span { display: block; margin-top: 3px; color: hsl(var(--foreground) / 0.58); font-size: 13px; font-weight: 400; line-height: 1.4; }
+
+.actions { margin-left: auto; gap: 10px; }
+
+.search {
+  gap: 9px;
+  height: 36px;
+  padding: 0 8px 0 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: hsl(var(--foreground) / 0.6);
+  background: hsl(var(--foreground) / 0.06);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.1);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.search:hover { color: hsl(var(--foreground)); background: hsl(var(--foreground) / 0.1); }
+
+.search kbd {
+  margin-left: 28px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: hsl(var(--foreground) / 0.6);
+  background: hsl(var(--foreground) / 0.08);
+}
+
+.toggle { display: none; }
+
+@media (max-width: 1050px) {
+  .search kbd, .search span { display: none; }
+  .search { width: 36px; padding: 0; justify-content: center; background: transparent; box-shadow: none; color: hsl(var(--foreground) / 0.75); }
+  .search svg { width: 19px; height: 19px; }
+  .actions { gap: 4px; }
+}
+
+@media (max-width: 900px) {
+  .row { height: 60px; }
+  .navigation { order: 3; margin-left: 4px; margin-right: -8px; }
+  .toggle { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; color: hsl(var(--foreground) / 0.85); }
+  .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 10px 20px 24px;
+    max-height: calc(100dvh - 60px);
+    overflow: auto;
+    background: hsl(var(--background));
+    box-shadow: inset 0 1px 0 hsl(var(--foreground) / 0.08), 0 30px 40px rgb(0 0 0 / 0.5);
+    gap: 0;
+    font-size: 17px;
+  }
+  .links[data-open="true"] { display: grid; }
+  .links > a { padding: 12px 0; color: hsl(var(--foreground)); }
+  .links > a:hover { background: none; }
+  .tools button { display: none; }
+  .tools { border-top: 1px solid hsl(var(--foreground) / 0.1); margin-top: 10px; padding-top: 10px; }
+  .dropdown, .dropdown[data-open="true"] { display: grid; position: static; width: auto; box-shadow: none; padding: 0; background: none; animation: none; }
+  .dropdown a { padding-inline: 0; }
+  .dropdown a:hover { background: none; }
+}
